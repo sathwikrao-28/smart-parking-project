@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Smart Parking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body onload="uiInitAdmin()">
+  <header>
+    <div class="hero">
+      <div>
+        <h1>Admin Control Grid</h1>
+        <p>Manage lots, monitor activity, and track revenue in real time.</p>
+        <div class="hero-badges">
+          <span class="badge">Live Revenue</span>
+          <span class="badge">Auto Slot Sync</span>
+          <span class="badge">Global Overrides</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-chart-line icon"></i> Revenue Snapshot</h3>
+        <div class="kpi">
+          <div class="kpi-card"><div class="kpi-title">Today</div><div id="revToday" class="kpi-value">₹12,480</div></div>
+          <div class="kpi-card"><div class="kpi-title">This Week</div><div id="revWeek" class="kpi-value">₹84,900</div></div>
+          <div class="kpi-card"><div class="kpi-title">Active Lots</div><div id="revLots" class="kpi-value">8</div></div>
+        </div>
+        <button class="secondary" onclick="location.href='index.html'">Back to Home</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <h2><i class="fa-solid fa-plus icon"></i> Add / Update Parking Lot</h2>
+      <div class="grid">
+        <div>
+          <label class="label">Lot ID (leave blank to add)</label>
+          <input id="lotIdAdmin" type="number" placeholder="Lot ID" />
+          <label class="label">Name</label>
+          <input id="lotNameAdmin" type="text" placeholder="Lot Name" />
+          <label class="label">Location</label>
+          <input id="lotLocationAdmin" type="text" placeholder="Location" />
+        </div>
+        <div>
+          <label class="label">Total Slots 2W</label>
+          <input id="total2W" type="number" placeholder="Total 2W" />
+          <label class="label">Total Slots 4W</label>
+          <input id="total4W" type="number" placeholder="Total 4W" />
+          <label class="label">Price per Hour 2W</label>
+          <input id="price2W" type="number" placeholder="₹ per hour 2W" />
+          <label class="label">Price per Hour 4W</label>
+          <input id="price4W" type="number" placeholder="₹ per hour 4W" />
+        </div>
+      </div>
+      <button onclick="saveLot()">Save Lot</button>
+    </div>
+
+    <div class="panel">
+      <h2><i class="fa-solid fa-city icon"></i> Parking Lots</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Total 2W</th>
+            <th>Total 4W</th>
+            <th>Avail 2W</th>
+            <th>Avail 4W</th>
+            <th>₹/hr 2W</th>
+            <th>₹/hr 4W</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminLotsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2><i class="fa-solid fa-clipboard icon"></i> All Bookings</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Vehicle</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Advance</th>
+            <th>Fine</th>
+            <th>Cancel Fee</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookingsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2><i class="fa-solid fa-coins icon"></i> Total Revenue</h2>
+      <p>₹ <span id="revenueValue">0</span></p>
+      <button class="secondary" onclick="adminRevenue()">Refresh</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

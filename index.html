@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Parking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <h1>AI Smart Parking System</h1>
+        <p>Predictive slot allocation, live occupancy, and seamless pre-booking for smarter city flow.</p>
+        <div class="hero-badges">
+          <span class="badge">AI Routing</span>
+          <span class="badge">Live Slots</span>
+          <span class="badge">50% Advance</span>
+          <span class="badge">Auto Billing</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-user-shield icon"></i> Quick Access</h3>
+        <p class="notice">Use these shortcuts to jump into the demo dashboards.</p>
+        <button onclick="location.href='user.html'">Open User Dashboard</button>
+        <button class="secondary" onclick="location.href='admin.html'">Open Admin Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="panel">
+        <h2><i class="fa-solid fa-robot icon"></i> AI-Assisted Booking</h2>
+        <p class="notice">Smart pricing and dynamic slot balancing across zones.</p>
+        <div class="banner">Grace period: 10 minutes. Overstay fines auto-calculated.</div>
+      </div>
+      <div class="panel">
+        <h2><i class="fa-solid fa-car-side icon"></i> Real-Time Slots</h2>
+        <p class="notice">Split availability for 2W and 4W vehicles with live updates.</p>
+        <div class="kpi">
+          <div class="kpi-card"><div class="kpi-title">Live Lots</div><div class="kpi-value">08</div></div>
+          <div class="kpi-card"><div class="kpi-title">Avg. Occupancy</div><div class="kpi-value">62%</div></div>
+          <div class="kpi-card"><div class="kpi-title">Peak Alerts</div><div class="kpi-value">3</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2><i class="fa-solid fa-indian-rupee-sign icon"></i> Instant Billing</h2>
+        <p class="notice">Auto-fines and cancellation fees calculated within checkout.</p>
+        <div class="image-grid">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80&auto=format&fit=crop" alt="Car" />
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&q=80&auto=format&fit=crop" alt="City" />
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80&auto=format&fit=crop" alt="Tech" />
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2><i class="fa-solid fa-users icon"></i> User Login</h2>
+        <label class="label">Email</label>
+        <input id="loginEmail" type="email" placeholder="user@email.com" />
+        <label class="label">Password</label>
+        <input id="loginPassword" type="password" placeholder="password" />
+        <button onclick="loginUser()">Login</button>
+      </div>
+      <div class="panel">
+        <h2><i class="fa-solid fa-user-plus icon"></i> Register</h2>
+        <label class="label">Name</label>
+        <input id="regName" type="text" placeholder="Your Name" />
+        <label class="label">Email</label>
+        <input id="regEmail" type="email" placeholder="user@email.com" />
+        <label class="label">Password</label>
+        <input id="regPassword" type="password" placeholder="password" />
+        <button onclick="registerUser()">Create Account</button>
+      </div>
+      <div class="panel">
+        <h2><i class="fa-solid fa-user-gear icon"></i> Admin Login</h2>
+        <p class="notice">Default: admin@parking.com / admin123</p>
+        <label class="label">Email</label>
+        <input id="adminEmail" type="email" placeholder="admin@parking.com" />
+        <label class="label">Password</label>
+        <input id="adminPassword" type="password" placeholder="admin123" />
+        <button class="secondary" onclick="loginAdmin()">Admin Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

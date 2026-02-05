@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard - Smart Parking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body onload="uiInitUser()">
+  <header>
+    <div class="hero">
+      <div>
+        <h1>User Command Center</h1>
+        <p>Pick a lot, reserve a slot, and manage your booking lifecycle.</p>
+        <div class="hero-badges">
+          <span class="badge">AI Guidance</span>
+          <span class="badge">Live Slots</span>
+          <span class="badge">Grace 10 min</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-bolt icon"></i> Quick Actions</h3>
+        <button class="secondary" onclick="mockRefresh()">Refresh Demo Data</button>
+        <button class="warn" onclick="location.href='index.html'">Back to Home</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <h2><i class="fa-solid fa-square-parking icon"></i> Available Parking Lots</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Total 2W</th>
+            <th>Avail 2W</th>
+            <th>₹/hr 2W</th>
+            <th>Total 4W</th>
+            <th>Avail 4W</th>
+            <th>₹/hr 4W</th>
+          </tr>
+        </thead>
+        <tbody id="lotsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2><i class="fa-solid fa-ticket icon"></i> Book Slot</h2>
+        <label class="label">Lot ID</label>
+        <input id="lotId" type="number" placeholder="Lot ID" />
+        <label class="label">Vehicle Number</label>
+        <input id="vehicleNumber" type="text" placeholder="KA01AB1234" />
+        <label class="label">Vehicle Type</label>
+        <select id="vehicleType">
+          <option value="TWO_WHEELER">2-Wheeler</option>
+          <option value="FOUR_WHEELER">4-Wheeler</option>
+        </select>
+        <label class="label">Hours</label>
+        <input id="hours" type="number" placeholder="Hours" />
+        <button onclick="bookSlot()">Book (50% advance)</button>
+      </div>
+      <div class="panel">
+        <h2><i class="fa-solid fa-clipboard-check icon"></i> Booking Rules</h2>
+        <p class="notice">Only one active booking per vehicle.</p>
+        <div class="banner">Grace period: 10 minutes.</div>
+        <div class="banner">Overstay fine: 2W ₹40/30 min, 4W ₹60/30 min.</div>
+        <div class="banner">Cancellation fee: 2W ₹20, 4W ₹30.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><i class="fa-solid fa-list-check icon"></i> Active Bookings</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vehicle</th>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Advance</th>
+            <th>Total</th>
+            <th>Fine</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
